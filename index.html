@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galería fotográfica profesional con diseño responsive. Explora impresionantes paisajes naturales y urbanos.">
+    <meta name="keywords" content="fotografía, galería, responsive, grid, paisajes, naturaleza">
+    <title>VistaPro | Galería Fotográfica Profesional</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📸</text></svg>">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="navbar-wrapper">
+            <!-- Logo UPDS Izquierda -->
+            <div class="navbar-corner navbar-left">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="upds-text">UPDS</span>
+            </div>
+
+            <!-- Centro Navbar -->
+            <div class="container">
+                <div class="nav-content">
+                    <a href="#" class="logo">
+                        <i class="fas fa-camera"></i>
+                        <span>VistaPro</span>
+                    </a>
+                    
+                    <div class="nav-controls">
+                        <div class="view-options">
+                            <button class="view-btn active" data-view="grid" aria-label="Vista de cuadrícula">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                            <button class="view-btn" data-view="masonry" aria-label="Vista mosaico">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-btn" data-view="list" aria-label="Vista de lista">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="filter-controls">
+                            <button class="filter-btn" data-filter="all">
+                                <i class="fas fa-globe"></i>
+                                <span>Todas</span>
+                            </button>
+                            <button class="filter-btn" data-filter="nature">
+                                <i class="fas fa-mountain"></i>
+                                <span>Naturaleza</span>
+                            </button>
+                            <button class="filter-btn" data-filter="urban">
+                                <i class="fas fa-city"></i>
+                                <span>Urbano</span>
+                            </button>
+                            <button class="filter-btn" data-filter="water">
+                                <i class="fas fa-water"></i>
+                                <span>Agua</span>
+                            </button>
+                        </div>
+                        
+                        <div class="search-container">
+                            <input type="search" placeholder="Buscar imágenes..." class="search-input" id="searchInput">
+                            <button class="search-btn" aria-label="Buscar">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Botón Tema Oscuro/Claro -->
+                        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nombre Estudiante Derecha -->
+            <div class="navbar-corner navbar-right">
+                <img src="https://via.placeholder.com/35/3a86ff/ffffff?text=MR" alt="Foto de perfil" class="student-photo">
+                <span class="student-name" data-toggle="tooltip">Maycol R. Quispe C.</span>
+                <div class="student-tooltip">
+                    <p><strong>Estudiante:</strong> Maycol R. Quispe C.</p>
+                    <p><strong>Universidad:</strong> UPDS</p>
+                    <p><strong>Curso:</strong> Diseño Web</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="highlight">Galería</span> Fotográfica
+                </h1>
+                <p class="hero-subtitle">
+                    Descubre impresionantes paisajes capturados por fotógrafos profesionales alrededor del mundo
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-count="500">0</span>
+                        <span class="stat-label">Imágenes</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="24">0</span>
+                        <span class="stat-label">Categorías</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="50">0</span>
+                        <span class="stat-label">Fotógrafos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Controles de Galería -->
+            <div class="gallery-controls">
+                <div class="sort-controls">
+                    <span class="sort-label">Ordenar por:</span>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="random">Aleatorio</option>
+                        <option value="popular">Más populares</option>
+                        <option value="recent">Más recientes</option>
+                        <option value="name">Nombre (A-Z)</option>
+                    </select>
+                </div>
+                
+                <div class="grid-controls">
+                    <span class="grid-label">Densidad:</span>
+                    <button class="grid-btn" data-density="low" aria-label="Baja densidad">
+                        <i class="fas fa-th-large"></i>
+                    </button>
+                    <button class="grid-btn active" data-density="medium" aria-label="Densidad media">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="grid-btn" data-density="high" aria-label="Alta densidad">
+                        <i class="fas fa-th-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Galería -->
+            <div class="gallery-container">
+                <div class="gallery" id="gallery">
+                    <!-- Las imágenes se cargan dinámicamente -->
+                </div>
+                
+                <!-- Estado de carga -->
+                <div class="loading-state" id="loadingState">
+                    <div class="spinner"></div>
+                    <p>Cargando imágenes...</p>
+                </div>
+                
+                <!-- Estado vacío -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <i class="fas fa-images"></i>
+                    <h3>No se encontraron imágenes</h3>
+                    <p>Intenta con otros términos de búsqueda o filtros</p>
+                </div>
+            </div>
+            
+            <!-- Paginación -->
+            <div class="pagination" id="pagination">
+                <button class="pagination-btn prev" aria-label="Página anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="page-numbers"></div>
+                <button class="pagination-btn next" aria-label="Página siguiente">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar lightbox">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="lightbox-navigation">
+                <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Imagen anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="lightbox-nav next" id="lightboxNext" aria-label="Imagen siguiente">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="lightbox-image-container">
+                <img src="" alt="" class="lightbox-image" id="lightboxImage">
+                <div class="image-loading" id="imageLoading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+            <div class="lightbox-info">
+                <div class="lightbox-header">
+                    <h2 class="lightbox-title" id="lightboxTitle"></h2>
+                    <div class="lightbox-meta">
+                        <span class="category" id="lightboxCategory"></span>
+                        <span class="resolution" id="lightboxResolution"></span>
+                    </div>
+                </div>
+                
+                <div class="lightbox-details">
+                    <div class="photographer">
+                        <i class="fas fa-user"></i>
+                        <span id="lightboxPhotographer"></span>
+                    </div>
+                    <div class="location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="lightboxLocation"></span>
+                    </div>
+                    <div class="date">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="lightboxDate"></span>
+                    </div>
+                </div>
+                
+                <p class="lightbox-description" id="lightboxDescription"></p>
+                
+                <div class="lightbox-actions">
+                    <button class="action-btn download" id="downloadBtn" aria-label="Descargar imagen">
+                        <i class="fas fa-download"></i>
+                        <span>Descargar</span>
+                    </button>
+                    <button class="action-btn like" id="likeBtn" aria-label="Me gusta">
+                        <i class="far fa-heart"></i>
+                        <span id="likeCount">0</span>
+                    </button>
+                    <button class="action-btn share" id="shareBtn" aria-label="Compartir">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Compartir</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <i class="fas fa-camera"></i>
+                        <span>VistaPro</span>
+                    </a>
+                    <p>Colección de fotografías profesionales de paisajes naturales y urbanos.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Galería</h4>
+                        <ul>
+                            <li><a href="#" data-filter="nature">Naturaleza</a></li>
+                            <li><a href="#" data-filter="urban">Urbano</a></li>
+                            <li><a href="#" data-filter="water">Agua</a></li>
+                            <li><a href="#" data-filter="all">Todas</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Recursos</h4>
+                        <ul>
+                            <li><a href="#">Fotógrafos</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Tutoriales</a></li>
+                            <li><a href="#">API</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Licencias</a></li>
+                            <li><a href="#">Privacidad</a></li>
+                            <li><a href="#">Términos</a></li>
+                            <li><a href="#">Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> VistaPro Gallery. Todos los derechos reservados.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                    <a href="#" aria-label="Flickr"><i class="fab fa-flickr"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Botón volver arriba -->
+        <button class="back-to-top" id="backToTop" aria-label="Volver al inicio">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
